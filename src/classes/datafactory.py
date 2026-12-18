@@ -184,8 +184,16 @@ def download_and_unzip_files(url: str, destination: str | Path, unzip_destinatio
     Displays the download and unzipping progress in a Streamlit app.
     """
     destination = Path(destination)
-
-    response = requests.get(url, stream=True)
+    # response = requests.get(url, stream=True)
+    headers = {
+        "User-Agent": "MADRAS-Data-App/1.0 (+https://github.com/PedestrianDynamics/madras-data-app)"
+    }
+    response = requests.get(
+        url,
+        headers=headers,
+        stream=True,
+        timeout=(10, 60),
+    )
     response.raise_for_status()
 
     total_size = int(response.headers.get("content-length", 0))
